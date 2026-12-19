@@ -1,6 +1,15 @@
 {
   description = "Keep open work where a person and their assistant both find it";
 
+  # CI pushes main's builds here. Nix asks before trusting a flake's
+  # substituter, so this offers the cache rather than imposing it.
+  nixConfig = {
+    extra-substituters = [ "https://akasha-task.cachix.org" ];
+    extra-trusted-public-keys = [
+      "akasha-task.cachix.org-1:zBrVd+qPv6S3cogIuGwW4aMQGb3f/zTB7rb9QMID5oc="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     rust-overlay = {
