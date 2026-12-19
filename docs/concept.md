@@ -48,8 +48,8 @@ files.
 It does not watch the clock, start an assistant or send a reminder. It
 answers when asked which work is due; something else has to ask.
 
-It does not judge. It counts how often a task was taken up without
-moving, and leaves it to others to decide when that is too often.
+It does not judge. It counts how often a task was taken up without moving
+or put off, and leaves it to others to decide when that is too often.
 
 It is not a calendar. An appointment happens whether or not anyone works
 on it, and belongs in the person's calendar. It is not a project manager

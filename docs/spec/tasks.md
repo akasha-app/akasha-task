@@ -12,8 +12,8 @@ brief. That is for a person jotting something down. The missing parts of a
 brief task read as null, and once filled in they cannot be emptied again.
 
 It can also say what the work waits for, such as a reply from somebody.
-This is for the reader. Task cannot see the reply, so such a task needs a
-time to look again as well.
+This is for the reader. Task cannot see the reply, so the task comes up
+only at the time the caller gives it, or never if the caller says so.
 
 Every change is kept in the task's history, with a note if the caller gave
 one, the name the caller gave itself and the wording that was replaced. A
@@ -63,7 +63,8 @@ A hold prevents accidents and is no protection. Its identity is shown to
 everybody, and whoever names it acts for its holder. So can the person,
 when a run no longer answers. Editing, answering and dropping a task need
 no hold, and the run notices because the version it read is no longer
-current.
+current. A run names its hold when it edits, so that it is refused once it
+has lost the task.
 
 ## Attempts
 
@@ -73,6 +74,16 @@ changes, when its next time is moved into the future or taken away, when it
 is asked about or answered, and when it is done or reopened. A note, a
 longer hold and a release that changes nothing are not movement. A caller
 that starts runs can compare the count with a limit of its own.
+
+A run that only moves the time is not stuck: waiting for a reply can take
+weeks. But it can also be a way to avoid the work. Task therefore counts
+separately how often a run **postponed** the task without any other
+movement, again without judging when that is too often. The person moving
+the time with an edit is not counted.
+
+A program that starts runs can hold the task itself before it starts one,
+and tell the run the hold. Then an attempt counts even if the run dies
+before its first command.
 
 ## Waiting for the person
 

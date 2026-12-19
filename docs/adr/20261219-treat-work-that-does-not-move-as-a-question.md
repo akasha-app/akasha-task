@@ -13,7 +13,7 @@ and then come up again.
 
 Giving up on a task is asking the person about it. Task has one way to
 wait for the person, a question, and knows no separate state for work that
-is stuck. It counts attempts and leaves the limit to its callers.
+is stuck. It counts what a limit needs and leaves the limit to its callers.
 
 ## Alternatives considered
 

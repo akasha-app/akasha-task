@@ -25,7 +25,7 @@ akasha-task install skills <dir>
 | `list` | | `state`, `limit` |
 | `due` | | |
 | `show` | `task` | `log` |
-| `edit` | `task` | `title`, `why`, `next`, `waits-for`, `at`, `every`, `zone`, and the common ones |
+| `edit` | `task` | `title`, `why`, `next`, `waits-for`, `at`, `every`, `zone`, `hold`, and the common ones |
 | `hold` | `task` | `until`, `hold`, and the common ones |
 | `release` | `task` | `hold`, `next`, `waits-for`, `at`, `zone`, and the common ones |
 | `ask` | `task`, `question` | `hold`, `next`, `waits-for`, `at`, `zone`, and the common ones |
@@ -47,7 +47,8 @@ A `task` is written as its number, `12`, to read it, and with the version
 read, `12@3`, to change it. Every answer gives the latter as `ref`.
 
 `hold` needs `until`. `release` needs the `hold` it ends; `ask` and `done`
-need it while the task is held. `hold` with the current `hold` prolongs it
+need it while the task is held. `edit` does not, but refuses one that is
+no longer in force. `hold` with the current `hold` prolongs it
 and returns a new one.
 
 `list` shows open tasks, those that are due first. `state` narrows it to
@@ -96,6 +97,7 @@ An operation that changes a task returns `{"task": {...}}`, with
 | `hold` | Null, or `id`, `by` and `until`; also shown after it ran out |
 | `due` | Null, or `id`, `reason` and `since` |
 | `attempts` | Holds since the task last moved |
+| `postponed` | Releases to a later time, or to none, since then without any other movement |
 | `created`, `updated` | Times |
 
 `asking` is a task with an unanswered question, `later` one whose time is
@@ -118,7 +120,8 @@ replaced and their earlier values.
       "title": "Confirm the gallery pickup",
       "reason": "hold_expired",
       "since": "2026-12-21T00:30:00Z",
-      "attempts": 1
+      "attempts": 1,
+      "postponed": 0
     }
   ],
   "next": "2026-12-22T00:00:00Z"
@@ -138,7 +141,7 @@ request. With `--text` it goes to stderr instead.
 | --- | --- |
 | `malformed_request` | The operation, an option or a value is missing or wrong |
 | `unknown_task` | No task has this number |
-| `stale` | The task changed since the version named |
+| `stale_version` | The task changed since the version named |
 | `held` | Another hold on the task is in force |
 | `hold_lost` | The hold named is not the task's last one |
 | `closed` | The task is done or dropped |
